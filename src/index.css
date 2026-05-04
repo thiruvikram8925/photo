@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-studio-dark: #050505;
+  --color-studio-light: #F2F2F2;
+  --color-studio-accent: #f59e0b; /* Amber 500 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-studio-dark text-zinc-100;
+  }
+
+  body {
+    @apply bg-studio-light text-studio-dark;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 py-20 md:px-12 md:py-32 lg:px-24;
+  }
+  
+  .container-width {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .text-luxury-sm {
+    @apply text-[10px] uppercase tracking-[0.3em] font-bold opacity-60;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl border border-zinc-500/20;
+  }
+
+  .dark .glass {
+    @apply bg-zinc-900/40 border-zinc-800/50;
+  }
+
+  .glass-light {
+    @apply bg-white/40 border-white/20;
+  }
+}
